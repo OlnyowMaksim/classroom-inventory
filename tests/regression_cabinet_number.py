@@ -15,8 +15,8 @@ _mb.showerror = lambda *a, **k: _QUIET.append(str(a))
 _mb.showinfo = lambda *a, **k: _QUIET.append(str(a))
 _mb.askyesno = lambda *a, **k: True
 
-from gui.app import App  # noqa: E402
 from gui import widgets as gw  # noqa: E402
+from gui.app import App  # noqa: E402
 
 gw.notify_error = lambda master, err: _QUIET.append(str(err))
 gw.notify_info = lambda master, txt: _QUIET.append(txt)

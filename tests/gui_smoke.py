@@ -20,15 +20,15 @@ os.makedirs(SHOTS, exist_ok=True)
 if os.path.exists(DB_FILE):
     os.remove(DB_FILE)
 
-from gui.app import APP_TITLE, App  # noqa: E402
+# Глушим модальные диалоги: в headless-режиме они ждут клика вечно.
+import tkinter.messagebox as _mb  # noqa: E402
+
 from gui import seed  # noqa: E402,F401  (проверка импорта демо-модуля)
+from gui.app import APP_TITLE, App  # noqa: E402
 from src.database import Base, make_engine, make_session  # noqa: E402,F401
 from src.models import Barcode, Cabinet, InventoryItem, TransferAct, User  # noqa: E402
 from src.services import acts, items, movements, repairs, stocktake  # noqa: E402,F401
 from src.services.errors import InventoryError  # noqa: E402
-
-# Глушим модальные диалоги: в headless-режиме они ждут клика вечно.
-import tkinter.messagebox as _mb  # noqa: E402
 
 _QUIET: list[str] = []
 _mb.showerror = lambda *a, **k: _QUIET.append(a[1] if len(a) > 1 else str(a))

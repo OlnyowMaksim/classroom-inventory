@@ -11,11 +11,11 @@ import sys
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, BASE)
 
-from src.database import make_engine, make_session, Base  # noqa: E402
-from src.models import Cabinet  # noqa: E402
-from src.services import stocktake as st_service  # noqa: E402
 from gui import seed  # noqa: E402
 from gui.report_missing import build_missing_report_pdf  # noqa: E402
+from src.database import Base, make_engine, make_session  # noqa: E402
+from src.models import Cabinet  # noqa: E402
+from src.services import stocktake as st_service  # noqa: E402
 
 DB = os.path.join(BASE, "tests", "pdf_fonts_check.db")
 PDF = os.path.join(BASE, "tests", "pdf_fonts_check.pdf")

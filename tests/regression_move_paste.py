@@ -16,12 +16,12 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import tkinter as tk  # noqa: E402
-from tkinter import ttk  # noqa: E402
-
-from gui.app import App  # noqa: E402
 
 # Глушим модальные диалоги: в headless-режиме они ждут клика вечно.
 import tkinter.messagebox as _mb  # noqa: E402
+from tkinter import ttk  # noqa: E402
+
+from gui.app import App  # noqa: E402
 
 _QUIET: list[str] = []
 _mb.showerror = lambda *a, **k: _QUIET.append(str(a))
