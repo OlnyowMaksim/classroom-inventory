@@ -55,15 +55,17 @@ class TestDeleteItem:
         items.delete_item(session, item.id)
         session.flush()
         assert session.get(InventoryItem, item.id) is None
-        assert session.scalars(
-            select(Barcode).where(Barcode.item_id == item.id)
-        ).all() == []
-        assert session.scalars(
-            select(Movement).where(Movement.item_id == item.id)
-        ).all() == []
-        assert session.scalars(
-            select(Repair).where(Repair.item_id == item.id)
-        ).all() == []
+        assert (
+            session.scalars(select(Barcode).where(Barcode.item_id == item.id)).all()
+            == []
+        )
+        assert (
+            session.scalars(select(Movement).where(Movement.item_id == item.id)).all()
+            == []
+        )
+        assert (
+            session.scalars(select(Repair).where(Repair.item_id == item.id)).all() == []
+        )
 
     def test_delete_missing_item_raises(self, session):
         with pytest.raises(InventoryError):

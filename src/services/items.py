@@ -118,9 +118,7 @@ def delete_item(session: Session, item_id: int) -> InventoryItem:
     ):
         session.delete(line)
     for line in list(
-        session.scalars(
-            select(StocktakeLine).where(StocktakeLine.item_id == item_id)
-        )
+        session.scalars(select(StocktakeLine).where(StocktakeLine.item_id == item_id))
     ):
         session.delete(line)
     session.delete(item)
@@ -135,9 +133,7 @@ def register_cabinet(
     number = number.strip()
     if not number:
         raise InventoryError("Номер кабинета не может быть пустым")
-    existing = session.scalar(
-        select(Cabinet).where(Cabinet.number == number)
-    )
+    existing = session.scalar(select(Cabinet).where(Cabinet.number == number))
     if existing is not None:
         raise CabinetExistsError(f"Кабинет с номером {number} уже существует")
     cabinet = Cabinet(number=number, name=name.strip(), responsible_id=responsible_id)

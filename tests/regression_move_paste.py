@@ -56,10 +56,7 @@ def walk(widget):
 
 
 def card_labels(page):
-    return [
-        w for w in walk(page.side)
-        if isinstance(w, tk.Label)
-    ]
+    return [w for w in walk(page.side) if isinstance(w, tk.Label)]
 
 
 def card_title(page):
@@ -85,9 +82,7 @@ def select_by_inv(inv):
         if items_page.table.tree.item(k, "values")[0] == inv:
             items_page.table.tree.selection_set(k)
             items_page.table.tree.event_generate("<Button-1>", when="now")
-            items_page.table.tree.event_generate(
-                "<ButtonRelease-1>", when="now"
-            )
+            items_page.table.tree.event_generate("<ButtonRelease-1>", when="now")
             return True
     return False
 
@@ -130,8 +125,11 @@ import gui.views.items_view as iv  # noqa: E402
 iv.w.ask_form = spy_ask_form
 
 move_btn = next(
-    (b for b in walk(items_page.side)
-     if isinstance(b, ttk.Button) and b.cget("text") == "Переместить"),
+    (
+        b
+        for b in walk(items_page.side)
+        if isinstance(b, ttk.Button) and b.cget("text") == "Переместить"
+    ),
     None,
 )
 check("кнопка «Переместить» есть в карточке", move_btn is not None)
@@ -148,8 +146,11 @@ if move_btn is not None:
 
 # то же для «В ремонт»
 repair_btn = next(
-    (b for b in walk(items_page.side)
-     if isinstance(b, ttk.Button) and b.cget("text") == "В ремонт"),
+    (
+        b
+        for b in walk(items_page.side)
+        if isinstance(b, ttk.Button) and b.cget("text") == "В ремонт"
+    ),
     None,
 )
 if repair_btn is not None:
@@ -177,8 +178,11 @@ for label, item_id in hist._items:
 hist.refresh_events()
 app.update()
 hist_btn = next(
-    (b for b in walk(hist)
-     if isinstance(b, ttk.Button) and b.cget("text") == "Переместить"),
+    (
+        b
+        for b in walk(hist)
+        if isinstance(b, ttk.Button) and b.cget("text") == "Переместить"
+    ),
     None,
 )
 if hist_btn is not None:
@@ -200,8 +204,11 @@ app.update()
 items_page.show_card()
 app.update()
 qr_label = next(
-    (b for b in walk(items_page.side)
-     if isinstance(b, tk.Label) and b.cget("cursor") == "hand2"),
+    (
+        b
+        for b in walk(items_page.side)
+        if isinstance(b, tk.Label) and b.cget("cursor") == "hand2"
+    ),
 )
 qr_label.event_generate("<Button-1>", x=5, y=5, when="now")
 app.update()
@@ -241,8 +248,11 @@ if focused_is_entry:
 st_page.scan_var.set("")
 app.update()
 paste_btn = next(
-    (b for b in walk(st_page)
-     if isinstance(b, ttk.Button) and b.cget("text") == "Вставить"),
+    (
+        b
+        for b in walk(st_page)
+        if isinstance(b, ttk.Button) and b.cget("text") == "Вставить"
+    ),
 )
 check("кнопка «Вставить» есть", paste_btn is not None)
 st_page.stocktake_id = None  # сеанс не начат — process_scan покажет инфо
@@ -270,8 +280,11 @@ check(
     st_page.status_line.cget("text"),
 )
 paste_btn = next(
-    (b for b in walk(st_page)
-     if isinstance(b, ttk.Button) and b.cget("text") == "Вставить"),
+    (
+        b
+        for b in walk(st_page)
+        if isinstance(b, ttk.Button) and b.cget("text") == "Вставить"
+    ),
 )
 paste_btn.invoke()
 app.update()

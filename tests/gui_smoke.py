@@ -78,9 +78,7 @@ def shot(app, page_key, filename):
         max_w, max_h = sct_width_height()
         crop = img.crop((x, y, min(x + w, max_w), min(y + h, max_h)))
         if crop.width < 10 or crop.height < 10:
-            raise RuntimeError(
-                f"пустой кроп {crop.size}: окно ещё не отрисовано"
-            )
+            raise RuntimeError(f"пустой кроп {crop.size}: окно ещё не отрисовано")
         crop.save(os.path.join(SHOTS, filename))
         PASSED.append(f"скриншот {filename}")
     except Exception as exc:  # noqa: BLE001
@@ -132,9 +130,7 @@ def main() -> int:
     items_page.search_var.set("монитор")
     app.update()
     found = items_page.table.tree.get_children()
-    names = [
-        items_page.table.tree.item(child, "values")[1] for child in found
-    ]
+    names = [items_page.table.tree.item(child, "values")[1] for child in found]
     check(
         "поиск по наименованию «монитор»",
         len(found) == 3 and all("Монитор" in n for n in names),
@@ -156,10 +152,7 @@ def main() -> int:
     items_page.table.sort_by("price")
     app.update()
     prices = [
-        float(
-            items_page.table.tree.item(child, "values")[price_index]
-            .replace(" ", "")
-        )
+        float(items_page.table.tree.item(child, "values")[price_index].replace(" ", ""))
         for child in items_page.table.tree.get_children()
     ]
     check(
@@ -170,10 +163,7 @@ def main() -> int:
     items_page.table.sort_by("price")  # второй клик — по убыванию
     app.update()
     prices_desc = [
-        float(
-            items_page.table.tree.item(child, "values")[price_index]
-            .replace(" ", "")
-        )
+        float(items_page.table.tree.item(child, "values")[price_index].replace(" ", ""))
         for child in items_page.table.tree.get_children()
     ]
     check(
@@ -286,9 +276,7 @@ def main() -> int:
 
     # ── вкладка «Инвентаризация»: полный сценарий ───────────────────
     session = app.new_session()
-    cabinet_305 = (
-        session.query(Cabinet).filter_by(number="305").one()
-    )
+    cabinet_305 = session.query(Cabinet).filter_by(number="305").one()
     qr_codes = [
         bc.code
         for bc in session.query(Barcode)
@@ -429,16 +417,8 @@ def main() -> int:
         from_user_id=users[0].id,
         to_user_id=users[1].id,
     )
-    projector = (
-        session.query(InventoryItem)
-        .filter_by(inventory_number="305-007")
-        .one()
-    )
-    board = (
-        session.query(InventoryItem)
-        .filter_by(inventory_number="305-011")
-        .one()
-    )
+    projector = session.query(InventoryItem).filter_by(inventory_number="305-007").one()
+    board = session.query(InventoryItem).filter_by(inventory_number="305-011").one()
     acts.add_line(session, act, projector.id, "Исправно, после ремонта")
     acts.add_line(session, act, board.id, "Исправно")
     session.commit()
@@ -449,9 +429,7 @@ def main() -> int:
     acts_page = app.pages["acts"]
     acts_page.refresh()
     app.update()
-    acts_page.acts_table.tree.selection_set(
-        acts_page.acts_table.tree.get_children()[0]
-    )
+    acts_page.acts_table.tree.selection_set(acts_page.acts_table.tree.get_children()[0])
     acts_page.select_act()
     app.update()
     line_rows = acts_page.lines_table.tree.get_children()

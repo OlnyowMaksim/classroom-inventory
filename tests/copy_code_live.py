@@ -48,8 +48,7 @@ def clipboard_retry():
 
 card = page.side.winfo_children()[0]
 code_labels = [
-    w for w in walk(card)
-    if isinstance(w, tk.Label) and w.cget("cursor") == "hand2"
+    w for w in walk(card) if isinstance(w, tk.Label) and w.cget("cursor") == "hand2"
 ]
 assert len(code_labels) == 2, "ожидались метки QR и EAN-13"
 qr_label = code_labels[0]
@@ -78,9 +77,7 @@ for _ in range(5):
         break
     time.sleep(0.05)
 print("copied после клика:", copied)
-assert copied and copied[0] == qr_code, (
-    f"клик не вызвал copy_code: {copied}"
-)
+assert copied and copied[0] == qr_code, f"клик не вызвал copy_code: {copied}"
 assert clipboard_retry() == qr_code, "клик не скопировал код в буфер"
 print("Буфер после клика:", qr_code)
 assert clipboard_retry() == qr_code, "клик не скопировал код в буфер"
@@ -88,7 +85,8 @@ print("Буфер после клика:", qr_code)
 
 # 2) кнопки «⧉» — обе (QR и EAN-13)
 btns = [
-    child for fr in walk(card)
+    child
+    for fr in walk(card)
     if isinstance(fr, (tk.Frame, ttk.Frame))
     for child in fr.winfo_children()
     if isinstance(child, ttk.Button) and child.cget("text") == "⧉"
@@ -99,14 +97,17 @@ for btn in btns:
     btn.invoke()
     app.update()
 print("Кнопки скопировали:", copied)
-assert set(copied) == {"INV:305-001:1", "2000000000015"}, (
-    f"кнопки скопировали не те коды: {copied}"
-)
+assert set(copied) == {
+    "INV:305-001:1",
+    "2000000000015",
+}, f"кнопки скопировали не те коды: {copied}"
 
 # 3) всплывающее уведомление «Скопировано»
 tops = [
-    t for t in walk(app)
-    if isinstance(t, tk.Toplevel) and t.winfo_children()
+    t
+    for t in walk(app)
+    if isinstance(t, tk.Toplevel)
+    and t.winfo_children()
     and "Скопировано" in str(t.winfo_children()[0].cget("text"))
 ]
 assert tops, "уведомление не появилось"
