@@ -11,11 +11,11 @@ import sys
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, BASE)
 
-from src.database import make_engine, make_session, Base  # noqa: E402
-from src.models import Cabinet  # noqa: E402
-from src.services import stocktake as st_service  # noqa: E402
 from gui import seed  # noqa: E402
 from gui.report_missing import build_missing_report_pdf  # noqa: E402
+from src.database import Base, make_engine, make_session  # noqa: E402
+from src.models import Cabinet  # noqa: E402
+from src.services import stocktake as st_service  # noqa: E402
 
 DB = os.path.join(BASE, "tests", "pdf_fonts_check.db")
 PDF = os.path.join(BASE, "tests", "pdf_fonts_check.pdf")
@@ -35,8 +35,9 @@ st = st_service.start_stocktake(session, cab.id)
 # ничего не сканируем — все единицы попадут в недостачи
 st_service.finish_stocktake(session, st)
 report = st_service.missing_report(session, st)
-print(f"Отчёт: кабинет {report.cabinet_number}, "
-      f"недостача {len(report.missing)} ед.")
+print(
+    f"Отчёт: кабинет {report.cabinet_number}, " f"недостача {len(report.missing)} ед."
+)
 
 build_missing_report_pdf(report, PDF)
 size = os.path.getsize(PDF)
@@ -53,7 +54,8 @@ reader = pypdf.PdfReader(PDF)
 page = reader.pages[0]
 fonts = page["/Resources"]["/Font"]
 helvetica_names = [
-    name for name, ref in fonts.items()
+    name
+    for name, ref in fonts.items()
     if "Helvetica" in str(ref.get_object().get("/BaseFont", ""))
 ]
 content = page.get_contents().get_data().decode("latin-1")
@@ -68,8 +70,7 @@ for name in helvetica_names:
                 f"текст рисуется шрифтом {name} (Helvetica, без кириллицы)"
             )
 text = page.extract_text()
-for expected in ("Проверено единиц", "Найдено", "Недостаёт",
-                 "Сумма недостачи", "₽"):
+for expected in ("Проверено единиц", "Найдено", "Недостаёт", "Сумма недостачи", "₽"):
     assert expected in text, f"в PDF нет текста «{expected}»"
 print("OK: текст сводной таблицы извлекается, Helvetica не используется")
 
